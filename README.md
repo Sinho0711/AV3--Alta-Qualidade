@@ -1,39 +1,93 @@
-# Gilded Rose starting position in Python
+# Gilded Rose — Projeto de Testes
 
-For exercise instructions see [top level README](../README.md)
+Este repositório contém uma refatoração do "Gilded Rose" em Python juntamente com uma suíte de testes automatizados.
 
-Suggestion: create a python virtual environment for this project. See the [documentation](https://docs.python.org/3/library/venv.html)
+## Requisitos
 
-## Run the unit tests from the Command-Line
+- Python 3.8 ou superior
+- `pip` disponível
 
-```
-python -m unittest
-```
+As dependências do projeto estão listadas em `requirements.txt`.
 
-## Run the TextTest fixture from the Command-Line
+## Configuração (ambiente virtual)
 
-For e.g. 10 days:
+Recomendado: criar e ativar um ambiente virtual antes de instalar dependências.
 
-```
-python texttest_fixture.py 10
-```
+Linux / macOS:
 
-You should make sure the command shown above works when you execute it in a terminal before trying to use TextTest (see below).
-
-
-## Run the TextTest approval test that comes with this project
-
-There are instructions in the [TextTest Readme](../texttests/README.md) for setting up TextTest. You will need to specify the Python executable and interpreter in [config.gr](../texttests/config.gr). Uncomment these lines:
-
-    executable:${TEXTTEST_HOME}/python/texttest_fixture.py
-    interpreter:python
-
-## Run the ApprovalTests.Python test
-
-This test uses the framework [ApprovalTests.Python](https://github.com/approvals/ApprovalTests.Python). You will need to install  Run it like this:
-
-```
-python tests/test_gilded_rose_approvals.py
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -U pip
+pip install -r requirements.txt
 ```
 
-You will need to approve the output file which appears under "approved_files" by renaming it from xxx.received.txt to xxx.approved.txt.
+Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -U pip
+pip install -r requirements.txt
+```
+
+## Estrutura do repositório
+
+- `gilded_rose.py` — implementação principal do kata.
+- `tests/` — testes unitários e de aprovação (`pytest` + `approvaltests`).
+- `requirements.txt` — dependências usadas nos testes.
+
+## Como executar o programa (modo manual)
+
+O repositório não contém uma interface interativa extensa; para executar o módulo principal:
+
+```bash
+python3 gilded_rose.py
+```
+
+Dependendo da implementação, esse comando pode imprimir o estado dos itens ao rodar.
+
+## Executar os testes
+
+Os testes usam `pytest` e `approvaltests`.
+
+Para executar todos os testes:
+
+```bash
+pytest -q
+```
+
+Para executar um único arquivo de testes (ex.: testes unitários):
+
+```bash
+pytest tests/test_gilded_rose.py -q
+```
+
+Para executar os testes de aprovação:
+
+```bash
+pytest tests/test_gilded_rose_approvals.py -q
+```
+
+### Relatório de cobertura (opcional)
+
+Se quiser gerar relatório de cobertura:
+
+```bash
+coverage run -m pytest
+coverage report -m
+```
+
+## Observações sobre aprovação
+
+Os arquivos aprovados de saída de teste estão em `tests/approved_files/`.
+Se você modificar a saída esperada intencionalmente, atualize os arquivos aprovados seguindo o fluxo padrão do `approvaltests`.
+
+## Resolução de problemas
+
+- Se faltar dependência: verifique se o ambiente virtual está ativado e rode `pip install -r requirements.txt`.
+- Se os testes de aprovação falharem mas a mudança for intencional, atualize os arquivos aprovados com cuidado.
+
+## Contato
+
+Se precisar de ajuda para rodar os testes ou adaptar o projeto, abra uma issue ou entre em contato diretamente.
